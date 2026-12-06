@@ -1,0 +1,166 @@
+{
+  "name": "Campus Event AI - Registration and Decision Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-event-request",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-request",
+      "name": "Event Request Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nreturn [{ json: {\n  received_at: new Date().toISOString(),\n  action: body.action || 'unknown',\n  event_id: body.event?.id || body.event_id || null,\n  event_name: body.event?.name || null,\n  status: body.event?.status || body.status || null,\n  budget_limit: body.event?.budget_limit || null,\n  payload: body\n}}];"
+      },
+      "id": "normalize",
+      "name": "Normalize Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "EventRequests",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "received_at": "={{$json.received_at}}",
+            "action": "={{$json.action}}",
+            "event_id": "={{$json.event_id}}",
+            "event_name": "={{$json.event_name}}",
+            "status": "={{$json.status}}",
+            "budget_limit": "={{$json.budget_limit}}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sheets-log",
+      "name": "Log to Google Sheets (optional)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [760, 200],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, message: 'Event received by n8n', event_id: $json.event_id, action: $json.action } }}",
+        "options": {}
+      },
+      "id": "respond",
+      "name": "Respond to Backend",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [760, 400]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-event-status",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-status",
+      "name": "Status/Decision Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 560]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || $json;\nreturn [{ json: {\n  received_at: new Date().toISOString(),\n  action: body.action || 'status_update',\n  event_id: body.event?.id || body.event_id || null,\n  event_name: body.event?.name || null,\n  decision: body.decision || null,\n  status: body.event?.status || body.status || null,\n  actor: body.actor || null,\n  comments: body.comments || null\n}}];"
+      },
+      "id": "normalize-status",
+      "name": "Normalize Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 560]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, message: 'Status received by n8n', event_id: $json.event_id, action: $json.action } }}",
+        "options": {}
+      },
+      "id": "respond-status",
+      "name": "Respond Status",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [760, 560]
+    }
+  ],
+  "connections": {
+    "Event Request Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Payload": {
+      "main": [
+        [
+          {
+            "node": "Respond to Backend",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log to Google Sheets (optional)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status/Decision Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Status": {
+      "main": [
+        [
+          {
+            "node": "Respond Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

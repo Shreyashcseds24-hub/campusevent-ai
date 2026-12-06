@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - POLICY_A2A_URL=http://policy-reviewer:8001
+      - CHROMA_DIR=/app/chroma_data
+      - DATABASE_URL=sqlite+aiosqlite:////app/campus_event_ai.db
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - ./sample_data:/app/sample_data
+      - ./chroma_data:/app/chroma_data
+      - ./uploads:/app/uploads
+
+  policy-reviewer:
+    build:
+      context: .
+      dockerfile: backend/a2a_policy_service/Dockerfile
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      - CHROMA_DIR=/app/chroma_data
+    volumes:
+      - ./sample_data:/app/sample_data
+      - ./chroma_data:/app/chroma_data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    depends_on:
+      - backend

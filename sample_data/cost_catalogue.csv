@@ -1,0 +1,15 @@
+item_id,item_name,category,unit,approved_unit_price,max_quantity,notes
+CAT-001,Sound System,Audio,set,5000,2,"Includes speakers, mixer, 2 microphones"
+CAT-002,Projector,AV,unit,1500,2,HD projector with screen
+CAT-003,Refreshments Pack,Catering,person,60,500,Snack + beverage per person
+CAT-004,Printed Certificate,Stationery,piece,20,500,Printed certificate with college seal
+CAT-005,Event Kit,Materials,person,50,500,"Notepad, pen, folder"
+CAT-006,Event Banner,Branding,piece,800,5,Flex banner 6x3 ft
+CAT-007,Security Staff,Security,person,1200,10,Per guard per event day
+CAT-008,Volunteer Badges,Stationery,piece,15,100,Printed ID badges
+CAT-009,Photography,Media,event,2500,1,Event photography coverage
+CAT-010,Flower Decoration,Decoration,set,2000,2,Stage decoration
+CAT-011,Guest Memento,Gifts,piece,300,20,For guests/speakers
+CAT-012,Whiteboard Markers Set,Stationery,set,150,10,For workshops
+CAT-013,Extension Cords,Electrical,unit,200,10,Power strips/cords
+CAT-014,First Aid Kit,Safety,kit,500,3,Mandatory for large events

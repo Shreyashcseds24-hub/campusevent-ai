@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #F2EBDD;
+  --red: #D7263D;
+  --yellow: #F4B400;
+  --blue: #1E4CA1;
+  --black: #111111;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'DM Sans', 'Futura PT', Avenir, Montserrat, sans-serif;
+  overflow-x: hidden;
+}
+
+* { box-sizing: border-box; }
+
+.bau-border { border: 3px solid #111; }
+.bau-border-b { border-bottom: 3px solid #111; }
+.bau-border-r { border-right: 3px solid #111; }
+.bau-border-t { border-top: 3px solid #111; }
+.bau-border-l { border-left: 3px solid #111; }
+
+.bau-card {
+  border: 3px solid #111;
+  background: #F2EBDD;
+  box-shadow: 6px 6px 0 #111;
+}
+
+.bau-btn {
+  border: 3px solid #111;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.8rem 1.2rem;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  box-shadow: 4px 4px 0 #111;
+}
+.bau-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #111; }
+.bau-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #111; }
+
+.bau-input {
+  width: 100%;
+  border: 3px solid #111;
+  background: #fffaf0;
+  padding: 0.75rem 0.9rem;
+  font-family: inherit;
+  outline: none;
+}
+.bau-input:focus {
+  box-shadow: 4px 4px 0 #1E4CA1;
+}
+
+.bau-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.pattern-grid {
+  background-image: linear-gradient(#11111110 1px, transparent 1px), linear-gradient(90deg, #11111110 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.geo-circle { border-radius: 9999px; border: 3px solid #111; }
+.geo-triangle {
+  width: 0; height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 104px solid #111;
+}
+
+@keyframes spin-slow { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+.spin-slow { animation: spin-slow 18s linear infinite; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #E8DCC8; border-left: 2px solid #111; }
+::-webkit-scrollbar-thumb { background: #111; }
